@@ -1,5 +1,7 @@
 # 🎮 Del Aula al Mundo Real
-### Presentación RPG · Cristian Ronda · 2024
+### Presentación RPG · Cristian Ronda · 2026
+
+🔗 **[Ver presentación en vivo](https://cristianronda.github.io/presentacion-epn/)**
 
 ## Cómo usar
 1. Abre `index.html` en tu navegador (Chrome recomendado)
@@ -46,4 +48,4 @@ presentacion-cristian/
 12. Cierre épico · Tu foto en los Andes
 
 ---
-Hecho con ❤️ y mucho café · Quito, Ecuador · 2024
+Hecho con ❤️ y mucho café · Quito, Ecuador · 2026

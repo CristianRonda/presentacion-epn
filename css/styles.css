@@ -607,3 +607,86 @@ canvas.main-sprite {
 }
 #navidad-hat.show { display: block; }
 @keyframes hat-bounce { from{transform:translateX(-50%) rotate(-10deg)} to{transform:translateX(-50%) rotate(10deg)} }
+
+/* ── RESPONSIVE ── */
+
+/* Tablet (≤1024px) */
+@media (max-width: 1024px) {
+  .col-img { flex: 0 0 42%; }
+  .col-text { padding: 24px 28px 24px 20px; }
+  .col-text.right-pad { padding: 24px 20px 24px 28px; }
+  .tl-content { padding: 8px 24px; }
+  .cierre-content { gap: 32px; padding: 20px 40px; }
+}
+
+/* Mobile (≤768px) */
+@media (max-width: 768px) {
+
+  /* HUD simplificado */
+  #hud {
+    height: 44px;
+    gap: 10px;
+    padding: 0 12px;
+  }
+  .hud-bars { display: none; }
+  .hud-minimap-label { display: none; }
+  .hud-node { width: 8px; height: 8px; }
+  .hud-player { font-size: 6px; min-width: 80px; }
+
+  /* NAV */
+  #nav { height: 40px; padding: 0 12px; }
+  .nav-btn { font-size: 6px; padding: 5px 10px; }
+  .nav-hint { display: none; }
+
+  /* slide body padding ajustado al HUD/NAV más pequeño */
+  .slide-body {
+    padding-top: 44px;
+    padding-bottom: 40px;
+  }
+
+  /* sprite más pequeño y sin tapar contenido */
+  .sprite-container { right: 8px; bottom: 44px; }
+  canvas.main-sprite { width: 64px !important; height: 64px !important; }
+  .sprite-label { font-size: 4px; padding: 2px 5px; }
+
+  /* two-col pasa a columna */
+  .two-col {
+    flex-direction: column;
+  }
+  .two-col.img-left .col-img,
+  .two-col.img-right .col-img { order: 1; flex: 0 0 38%; }
+  .two-col.img-left .col-text,
+  .two-col.img-right .col-text { order: 2; flex: 1; }
+
+  .col-img { padding: 12px; }
+  .col-text { padding: 16px 20px; gap: 10px; }
+  .col-text.right-pad { padding: 16px 20px; }
+
+  /* timeline */
+  .tl-content { padding: 8px 16px; gap: 0; }
+  .tl-logo { display: none; }
+  .tl-node { gap: 10px; }
+  .tl-dot { width: 24px; height: 24px; font-size: 12px; }
+
+  /* cierre */
+  .cierre-content {
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 24px;
+    justify-content: center;
+  }
+  .cierre-photo-round {
+    width: 100px;
+    height: 100px;
+  }
+  .cierre-badges { gap: 6px; }
+
+  /* centre-slide */
+  .centre-slide { padding: 0 24px; gap: 16px; }
+
+  /* big-quote */
+  .big-quote { padding: 0 24px; }
+
+  /* skill popup */
+  #skill-popup { max-width: 180px; font-size: 6px; right: 8px; bottom: 140px; }
+}
