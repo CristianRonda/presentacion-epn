@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Del Aula al Mundo Real · Cristian Ronda</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <div id="cursor"></div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-player">CRISTIAN RONDA<span id="hud-lvl">LVL 1 · ROOKIE</span></div>
+    <div class="hud-bars">
+      <div class="hud-bar-row">
+        <span class="hud-bar-label">XP</span>
+        <div class="hud-bar">
+          <div class="hud-bar-fill xp" id="xp-fill" style="width:5%"></div>
+        </div>
+        <span class="hud-bar-val" id="xp-val">5%</span>
+      </div>
+      <div class="hud-bar-row">
+        <span class="hud-bar-label">EN</span>
+        <div class="hud-bar">
+          <div class="hud-bar-fill eng" id="eng-fill" style="width:20%"></div>
+        </div>
+        <span class="hud-bar-val" id="eng-val">20%</span>
+      </div>
+    </div>
+    <div class="hud-minimap">
+      <span class="hud-minimap-label">MAP</span>
+      <div id="hud-minimap" style="display:flex;gap:3px"></div>
+    </div>
+    <div class="hud-slide-num" id="hud-slide-num">1/13</div>
+  </div>
+
+  <!-- SPRITE FIJO (visible en todas las slides) -->
+  <div class="sprite-container" id="global-sprite">
+    <div class="sprite-label" id="sprite-label-global">LVL 1 · ROOKIE</div>
+    <canvas id="main-sprite" class="main-sprite" width="64" height="64" style="width:96px;height:96px"
+      onclick="onSpriteClick()"></canvas>
+  </div>
+
+  <!-- SKILL POPUP (encima del sprite) -->
+  <div id="skill-popup"></div>
+
+  <div id="presentation">
+
+    <!-- ═══ SLIDE 0 · INTRO ═══ -->
+    <div class="slide" id="slide-0">
+      <div class="slide-body"
+        style="background:#000510;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+        <div class="intro-stars"></div>
+        <div class="intro-grid"></div>
+        <div class="intro-title">DEL AULA<br>AL MUNDO REAL</div>
+        <div class="intro-sub">Una historia de bugs, vacas y un millón de emails</div>
+        <div class="lvl-badge-intro">CRISTIAN RONDA · EPN · SOFTWARE ENGINEER</div>
+        <div
+          style="font-family:var(--pixel);font-size:clamp(7px,1vw,10px);color:var(--blue);margin-top:12px;position:relative;z-index:2">
+          · 2026 ·
+        </div>
+        <div class="press-start">PRESIONA → PARA COMENZAR</div>
+        <div class="egg-trigger" style="bottom:90px;left:36px" onclick="showVaca()">🐄</div>
+      </div>
+    </div>
+
+    <!-- ═══ SLIDE 1 · EPN ORIGEN ═══ -->
+    <div class="slide" id="slide-1">
+      <div class="slide-body two-col img-left">
+        <div class="col-img" style="padding:0;overflow:hidden">
+          <img src="assets/images/foto_grupo_epn.jpg" alt="Grupo EPN"
+            style="width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:0">
+          <div style="position:absolute;inset:0;background:linear-gradient(to right,transparent 55%,#fff 100%)"></div>
+          <div
+            style="position:absolute;bottom:24px;left:20px;background:rgba(0,0,0,0.75);color:var(--gold);font-family:var(--pixel);font-size:clamp(7px,0.9vw,10px);padding:8px 14px;border-left:3px solid var(--gold)">
+            EPN · Quito · 2014–2019
+          </div>
+        </div>
+        <div class="col-text">
+          <div class="slide-chapter">CAPITULO 1 · EL ORIGEN</div>
+          <div class="slide-title-big">La EPN no te<br>enseña a<br><em>programar.</em><br><span class="gold"
+              style="font-size:0.72em">Te enseña a<br>resolver.</span></div>
+          <div class="slide-body-text">
+            Cables, switches, firewalls, servidores DNS.<br>
+            Esa lógica es la misma que hoy me hace mejor dev.
+          </div>
+          <div class="slide-lesson">→ Egresé 2019 · Gradué 2020<br>→ Pandemia: semana 3 después</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SLIDE 2 · TIMELINE ═══ -->
+    <div class="slide" id="slide-2">
+      <div class="slide-body" style="padding:0">
+        <div class="tl-outer">
+
+          <!-- Tech stickers fondo — más grandes y más opacos -->
+          <div class="tl-tech-bg">
+            <img class="tl-sticker" src="assets/tech/react.svg"
+              style="width:90px;left:3%;top:8%;--fd:4.2s;--fdelay:0s;--rot:-8deg">
+            <img class="tl-sticker" src="assets/tech/flutter.svg"
+              style="width:80px;left:10%;top:55%;--fd:3.8s;--fdelay:0.5s;--rot:5deg">
+            <img class="tl-sticker" src="assets/tech/aws.svg"
+              style="width:100px;left:20%;top:25%;--fd:5s;--fdelay:1s;--rot:-12deg">
+            <img class="tl-sticker" src="assets/tech/docker.svg"
+              style="width:85px;left:30%;top:68%;--fd:4.5s;--fdelay:0.3s;--rot:8deg">
+            <img class="tl-sticker" src="assets/tech/firebase.svg"
+              style="width:75px;left:58%;top:12%;--fd:3.5s;--fdelay:0.8s;--rot:-5deg">
+            <img class="tl-sticker" src="assets/tech/typescript.svg"
+              style="width:88px;left:68%;top:58%;--fd:4.8s;--fdelay:1.2s;--rot:10deg">
+            <img class="tl-sticker" src="assets/tech/nestjs.svg"
+              style="width:82px;left:78%;top:30%;--fd:4s;--fdelay:0.2s;--rot:-7deg">
+            <img class="tl-sticker" src="assets/tech/jenkins.svg"
+              style="width:78px;left:86%;top:72%;--fd:5.2s;--fdelay:0.9s;--rot:6deg">
+            <img class="tl-sticker" src="assets/tech/grafana.svg"
+              style="width:84px;left:44%;top:78%;--fd:3.9s;--fdelay:1.5s;--rot:-10deg">
+            <img class="tl-sticker" src="assets/tech/expo.svg"
+              style="width:70px;left:50%;top:4%;--fd:4.3s;--fdelay:0.4s;--rot:4deg">
+            <img class="tl-sticker" src="assets/tech/nodejs.svg"
+              style="width:90px;left:36%;top:42%;--fd:4.7s;--fdelay:1.1s;--rot:-3deg">
+            <img class="tl-sticker" src="assets/tech/python.svg"
+              style="width:76px;left:91%;top:8%;--fd:3.6s;--fdelay:0.7s;--rot:9deg">
+          </div>
+
+          <div class="tl-content">
+            <div class="tl-header">MI TRAYECTORIA</div>
+
+            <div class="tl-node">
+              <div class="tl-dot done">🎓</div>
+              <div class="tl-info">
+                <span class="tl-year">2014 – 2019</span>
+                <span class="tl-title">Escuela Politécnica Nacional</span>
+                <span class="tl-sub">Ing. Redes y Electrónica · Quito, Ecuador</span>
+              </div>
+              <img src="assets/logos/epn.png" class="tl-logo" alt="EPN">
+            </div>
+            <div class="tl-segment done"></div>
+
+            <div class="tl-node">
+              <div class="tl-dot done">🚀</div>
+              <div class="tl-info">
+                <span class="tl-year">2020 – 2021</span>
+                <span class="tl-title">Co-Founder & Software Architect</span>
+                <span class="tl-sub">InitGrammers · Startup propia en pandemia</span>
+              </div>
+              <img src="assets/logos/initgrammers.png" class="tl-logo" alt="InitGrammers">
+            </div>
+            <div class="tl-segment done"></div>
+
+            <div class="tl-node">
+              <div class="tl-dot done">💼</div>
+              <div class="tl-info">
+                <span class="tl-year">2021 – presente</span>
+                <span class="tl-title">Software Engineer II & AI Lead</span>
+                <span class="tl-sub">Shockoe · Richmond, VA (Remoto)</span>
+              </div>
+              <img src="assets/logos/shockoe.png" class="tl-logo" alt="Shockoe" style="max-height:28px">
+            </div>
+            <div class="tl-segment done"></div>
+
+            <div class="tl-node">
+              <div class="tl-dot done">🌍</div>
+              <div class="tl-info">
+                <span class="tl-year">2025 – presente</span>
+                <span class="tl-title">Senior Tech Consultant & Lead Dev</span>
+                <span class="tl-sub">GIZ + EPCO · Santo Domingo, Ecuador</span>
+              </div>
+              <img src="assets/logos/giz.png" class="tl-logo" alt="GIZ">
+              <img src="assets/logos/epco.png" class="tl-logo" alt="EPCO" style="margin-left:8px">
+            </div>
+            <div class="tl-segment current"></div>
+
+            <div class="tl-node">
+              <div class="tl-dot wip">❓</div>
+              <div class="tl-info">
+                <span class="tl-year" style="color:var(--blue)">2026 → ???</span>
+                <span class="tl-title" style="color:var(--blue)">EN CONSTRUCCIÓN...</span>
+                <span class="tl-sub" style="font-style:italic">La historia continúa</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SLIDE 3 · CLIENTE CANADIENSE ═══ -->
+    <div class="slide" id="slide-3">
+      <div class="slide-body two-col img-left">
+        <div class="col-img">
+          <div class="meme-wrap" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center">
+            <img src="assets/images/vaca_mooo.png" alt="Vaca MOOO" style="max-width:90%;max-height:85%">
+            <div class="meme-top">YO ENTENDIENDO<br>EL INGLÉS CANADIENSE</div>
+            <div class="meme-bot">EN LA CALL DE DEMO</div>
+          </div>
+        </div>
+        <div class="col-text">
+          <div class="slide-chapter">CAPITULO 2 · EL VALLE</div>
+          <div class="slide-title-big">"La app está<br><em>horrible.</em><br>No me gusta."</div>
+          <div class="slide-body-text">
+            El diseño que <strong>ellos mismos aprobaron.</strong><br>
+            Sprint 2. Demo en vivo. El socio conectado.<br>
+            Mi inglés: 15%. Mi pánico: 100%.
+          </div>
+          <div class="slide-lesson">
+            Lección: construye un buen equipo.<br>
+            Ellos hablan cuando tú no puedes.
+          </div>
+        </div>
+      </div>
+      <div class="egg-trigger" style="top:70px;left:20px" onclick="showVaca()">🐄</div>
+    </div>
+
+    <!-- ═══ SLIDE 4 · EL MILLÓN DE EMAILS ═══ -->
+    <div class="slide" id="slide-4">
+      <div class="slide-body two-col img-right">
+        <div class="col-text right-pad">
+          <div class="slide-chapter">CAPITULO 3 · EPIC FAIL</div>
+          <div class="slide-title-big">1,000,000<br>emails.<br><em style="color:var(--gold)">$300</em><br>de lección.
+          </div>
+          <div class="slide-body-text">
+            EC2 prendida toda la noche.<br>
+            Condición: <code>while(true)</code><br>
+            SES sin límites. Sin alertas de costo.
+          </div>
+          <div class="slide-quote-box">"No era bug,<br>era feature."</div>
+          <div class="slide-lesson">→ Configura alertas. Siempre.<br>→ El POC de hoy = prod de mañana.</div>
+        </div>
+        <div class="col-img">
+          <div class="meme-wrap" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center">
+            <img src="assets/images/spongebob_fire.png" alt="Spongebob" style="max-width:92%;max-height:88%">
+            <div class="meme-top">MI AWS ACCOUNT</div>
+            <div class="meme-bot">DESPUÉS DEL POC SIN ALERTAS</div>
+          </div>
+        </div>
+      </div>
+      <div class="egg-trigger" style="top:70px;right:220px" onclick="showFacturaAWS()">💸</div>
+    </div>
+
+    <!-- ═══ SLIDE 5 · LA SUERTE PREPARADA ═══ -->
+    <div class="slide" id="slide-5">
+      <div class="slide-body centre-slide">
+        <div class="slide-chapter" style="text-align:center">CAPITULO 4 · LA OPORTUNIDAD</div>
+        <div class="big-quote">
+          La suerte es estar<br><em>listo</em> cuando la<br>
+          <span class="highlight">oportunidad aparece.</span>
+        </div>
+        <div
+          style="font-family:var(--body);font-size:clamp(15px,1.9vw,21px);color:#555;max-width:680px;line-height:1.8;text-align:center">
+          Shopmonkey · Firebase ML · React Native · Multitenant<br>
+          GIZ · 10,000 registros · Offline-first · Parroquias rurales<br><br>
+          <strong style="color:#111">Mi build "rara" era exactamente lo que nadie más tenía.</strong>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+          <span
+            style="background:var(--olive);color:#fff;font-family:var(--pixel);font-size:clamp(6px,0.8vw,9px);padding:7px 14px">REACT
+            NATIVE EXPERT</span>
+          <span
+            style="background:var(--blue-dark);color:#fff;font-family:var(--pixel);font-size:clamp(6px,0.8vw,9px);padding:7px 14px">AI
+            ARCHITECT</span>
+          <span
+            style="background:var(--gold-dark);color:#fff;font-family:var(--pixel);font-size:clamp(6px,0.8vw,9px);padding:7px 14px">GIZ
+            · COOPERACIÓN ALEMANA</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SLIDE 6 · CONSEJO 1 · PREGUNTA ═══ -->
+    <div class="slide" id="slide-6">
+      <div class="slide-body two-col img-right">
+        <div class="col-text right-pad">
+          <div class="slide-chapter">ITEM 1 / 5 · KIT DE SUPERVIVENCIA</div>
+          <div class="slide-title-big">Pregunta.<br><em>Siempre.</em></div>
+          <div class="slide-body-text">
+            El error más caro que cometí fue <strong>no preguntar</strong> por miedo a parecer tonto.<br><br>
+            En una call en inglés con canadienses, asumí que había entendido cuando no había entendido nada.<br><br>
+            Resultado: sprint 2, cliente enojado, app "horrible".
+          </div>
+          <div class="slide-lesson">No hay pregunta estúpida en ingeniería.<br>La estúpida es la que no hiciste.</div>
+        </div>
+        <div class="col-img">
+          <img src="assets/images/big_brain.png" alt="Big brain" style="max-width:88%;max-height:82%">
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SLIDE 7 · CONSEJO 2 · INGLÉS ═══ -->
+    <div class="slide" id="slide-7">
+      <div class="slide-body centre-slide">
+        <div class="slide-chapter" style="text-align:center">ITEM 2 / 5 · KIT DE SUPERVIVENCIA</div>
+        <div class="big-quote">
+          El inglés es el<br><em>cheat code</em>
+          <span class="highlight" style="font-size:0.6em">más importante.</span>
+        </div>
+        <div style="display:flex;gap:48px;align-items:center;margin-top:8px">
+          <div style="text-align:center">
+            <div style="font-family:var(--pixel);font-size:clamp(12px,1.8vw,22px);color:var(--red)">$800/mes</div>
+            <div style="font-family:var(--body);font-size:clamp(13px,1.5vw,17px);color:#aaa;margin-top:6px">solo español
+            </div>
+          </div>
+          <div style="font-family:var(--pixel);font-size:clamp(16px,2.5vw,32px);color:#333">→</div>
+          <div style="text-align:center">
+            <div style="font-family:var(--pixel);font-size:clamp(12px,1.8vw,22px);color:var(--green)">$2,000+/mes</div>
+            <div style="font-family:var(--body);font-size:clamp(13px,1.5vw,17px);color:#aaa;margin-top:6px">con inglés
+            </div>
+          </div>
+        </div>
+        <div
+          style="font-family:var(--body);font-size:clamp(14px,1.7vw,19px);color:#555;max-width:580px;line-height:1.8;text-align:center">
+          No tienen que ser perfectos.<br>Tienen que ser lo suficientemente <strong>valientes</strong> para usarlo
+          aunque les tiemble la voz.
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SLIDE 8 · CONSEJO 3 · CONTADOR ═══ -->
+    <div class="slide" id="slide-8">
+      <div class="slide-body two-col img-left">
+        <div class="col-img">
+          <img src="assets/images/big_brain.png" alt="Meme" style="max-width:88%;max-height:82%">
+        </div>
+        <div class="col-text">
+          <div class="slide-chapter">ITEM 3 / 5 · KIT DE SUPERVIVENCIA</div>
+          <div class="slide-title-big">Consigue un<br>buen<br><em>contador.</em></div>
+          <div class="slide-body-text">
+            Si trabajan para el exterior, el SRI va a querer su parte.<br><br>
+            El régimen cambia. Las reglas cambian. Inviertan en un contador desde el primer mes.
+          </div>
+          <div class="slide-lesson">→ Es la mejor inversión de tu carrera.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SLIDE 9 · CONSEJO 4 · SAL DEL CUARTO ═══ -->
+    <div class="slide" id="slide-9">
+      <div class="slide-body centre-slide">
+        <div class="slide-chapter" style="text-align:center">ITEM 4 / 5 · KIT DE SUPERVIVENCIA</div>
+        <div class="big-quote">
+          No se<br><em>encierren</em>
+          <span class="highlight" style="font-size:0.6em">en el cuarto.</span>
+        </div>
+        <div
+          style="font-family:var(--body);font-size:clamp(14px,1.8vw,20px);color:#555;max-width:640px;line-height:1.9;text-align:center">
+          Navidad. Mis compañeros en Richmond: cerveza, cena, música.<br>
+          <strong style="color:#111">Yo: gorro navideño, solo, Google Meets abierto, Quito.</strong><br><br>
+          Espalda. Ciática. Manos. Soledad.<br>
+          Salgan. Hagan ejercicio. Tómense esa cerveza.<br>
+          <strong style="color:#111">Negocien un buen seguro médico.</strong> El IESS no alcanza.
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SLIDE 10 · CONSEJO 5 · IA ═══ -->
+    <div class="slide" id="slide-10">
+      <div class="slide-body two-col img-right">
+        <div class="col-text right-pad">
+          <div class="slide-chapter">ITEM 5 / 5 · KIT DE SUPERVIVENCIA</div>
+          <div class="slide-title-big">La IA es tu <em>compañera.</em><br> No tu reemplazo.</div>
+          <div class="slide-body-text">
+            También vi cómo mi empresa pasó de <strong>100 empleados a 10.</strong><br><br>
+            La IA no puede imaginar la solución al problema de <em>tu</em> cliente específico, en <em>su</em>
+            contexto.<br><br>
+            <strong>Eso todavía lo hacen ustedes.</strong>
+          </div>
+          <div class="slide-lesson">→ No dejen de pensar.<br>→ La curiosidad no caduca.</div>
+        </div>
+        <div class="col-img">
+          <img src="assets/images/big_brain.png" alt="Meme" style="max-width:88%;max-height:82%">
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SLIDE 11 · FACEPALM ═══ -->
+    <div class="slide" id="slide-11">
+      <div class="slide-body"
+        style="flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:60px 80px 50px">
+        <div style="font-family:var(--pixel);font-size:clamp(8px,1.1vw,13px);color:#888;letter-spacing:2px">LA REACCIÓN
+          DE TODOS</div>
+        <img src="assets/images/simpsons_facepalm.png" alt="Simpsons facepalm"
+          style="max-width:72%;max-height:64vh;object-fit:contain;border-radius:16px;filter:drop-shadow(6px 6px 16px rgba(0,0,0,0.2))">
+        <div
+          style="font-family:var(--pixel);font-size:clamp(9px,1.3vw,16px);color:#111;text-align:center;line-height:2.2">
+          Y ahora saben lo que yo<br>tardé años en aprender.
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SLIDE 12 · CIERRE ÉPICO ═══ -->
+    <div class="slide cierre-slide" id="slide-12">
+      <div class="slide-body" style="padding:0;position:relative">
+        <img src="assets/images/cristian_andes.jpg" alt="Cristian en los Andes" class="cierre-photo">
+        <div class="cierre-overlay"></div>
+        <div class="cierre-content">
+          <img src="assets/images/cristian_andes.jpg" alt="Cristian" class="cierre-photo-round">
+          <div class="cierre-text">
+            <div class="cierre-game">GAME COMPLETE ★ ALL SKILLS UNLOCKED</div>
+            <div class="cierre-name">CRISTIAN<br>RONDA</div>
+            <!-- <div class="cierre-frase">
+              "Empecé diciendo que no debería estar aquí...<br>
+              Hoy sé que estoy aquí porque me preparé<br>
+              para que el mundo real fuera mi siguiente nivel."
+            </div> -->
+            <div class="cierre-badges">
+              <span class="c-badge"
+                style="background:rgba(255,204,0,0.15);color:var(--gold);border-color:var(--gold)">MOBILE EXPERT</span>
+              <span class="c-badge"
+                style="background:rgba(68,136,255,0.15);color:var(--blue);border-color:var(--blue)">AI ARCHITECT</span>
+              <span class="c-badge"
+                style="background:rgba(68,255,136,0.15);color:var(--green);border-color:var(--green)">GIZ ·
+                SHOCKOE</span>
+              <span class="c-badge" style="background:rgba(107,124,58,0.2);color:#a8cc60;border-color:var(--olive)">EPN
+                · ECUADOR</span>
+            </div>
+            <div class="cierre-contact">
+              cristian.ronda.dev@gmail.com<br>
+              <span style="color:var(--blue)">linkedin.com/in/cristian-ronda-169414180</span><br>
+              <span style="color:var(--olive)">github.com/cristian-ronda</span>
+            </div>
+            <div style="font-family:var(--pixel);font-size:clamp(7px,0.9vw,10px);color:#666;margin-top:4px">
+              Ahora solo tienen que empezar.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /presentation -->
+
+  <!-- NAV -->
+  <div id="nav">
+    <button class="nav-btn" id="btn-prev" onclick="prevSlide()" disabled>← PREV</button>
+    <span class="nav-hint">← → teclado · click en el sprite · escribe "navidad" · ↑↑↓↓←→←→ba</span>
+    <button class="nav-btn" id="btn-next" onclick="nextSlide()">NEXT →</button>
+  </div>
+
+  <!-- OVERLAYS -->
+  <div id="egg-popup"></div>
+  <div id="navidad-hat">🎅</div>
+
+  <div id="konami-overlay">
+    <h2>🎮 KONAMI CODE ACTIVADO</h2>
+    <p>
+      ↑↑↓↓←→←→BA · El código que abre todas las puertas.<br><br>
+      En el mundo real el código que las abre<br>
+      es el inglés + la curiosidad + empezar ya.<br><br>
+      — Cristian Ronda · EPN → Mundo Real
+    </p>
+    <button onclick="closeKonami()">CONTINUAR →</button>
+  </div>
+
+  <script src="js/sprite.js"></script>
+  <script src="js/hud.js"></script>
+  <script src="js/easter-eggs.js"></script>
+  <script src="js/slides.js"></script>
+</body>
+
+</html>
