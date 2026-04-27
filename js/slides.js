@@ -1,11 +1,13 @@
 let currentSlide=0,totalSlides=0;
 
 const SKILL_UNLOCKS={
-  2:['EMPRENDIMIENTO · RESILIENCIA','InitGrammers fundada en pandemia'],
-  3:['TRABAJO EN EQUIPO · CRISIS','Tu PM habló cuando tú no podías'],
-  4:['CLOUD · DEBUGGING · HUMILDAD','Configura alertas. Siempre.'],
-  5:['MOBILE EXPERT · SUERTE PREPARADA','Shopmonkey + GIZ · tu build única'],
-  8:['AI ARCHITECT · GOD OF CODE','All skills unlocked 🎮'],
+  2:['EMPRENDIMIENTO · RESILIENCIA','InitGrammers · CNE · Cuentas claras'],
+  3:['FREELANCE · AUTONOMÍA','Upwork · Workana · El ban del link'],
+  4:['NEGOCIACIÓN · VISIÓN','No todo es el salario — elegí bien'],
+  5:['TRABAJO EN EQUIPO · CRISIS','Tu PM habló cuando tú no podías'],
+  6:['CLOUD · DEBUGGING · HUMILDAD','Configura alertas. Siempre.'],
+  7:['MOBILE EXPERT · SUERTE PREPARADA','Shopmonkey + GIZ · tu build única'],
+  13:['AI ARCHITECT · GOD OF CODE','All skills unlocked 🎮'],
 };
 
 function goToSlide(idx){
@@ -27,8 +29,8 @@ function goToSlide(idx){
   // easter eggs visuales automáticos por slide
   const AUTO_EGGS={
     0: ()=>window.eggVaca&&window.eggVaca(),
-    3: ()=>window.eggVaca&&window.eggVaca(),
-    4: ()=>window.eggEmails&&window.eggEmails(),
+    4: ()=>window.eggVaca&&window.eggVaca(),
+    5: ()=>window.eggEmails&&window.eggEmails(),
   };
   if(AUTO_EGGS[idx])setTimeout(()=>AUTO_EGGS[idx](),700);
   document.getElementById('btn-prev').disabled=currentSlide===0;
