@@ -456,6 +456,121 @@ canvas.main-sprite {
   max-width: 120px;
 }
 
+/* Timeline two-column layout */
+.tl-content--twocol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 clamp(16px, 3vw, 40px);
+  align-items: start;
+}
+.tl-col {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Timeline sub-items */
+.tl-subitems {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 6px;
+  padding-left: 10px;
+  border-left: 2px solid var(--gold);
+}
+.tl-subitem {
+  font-family: var(--body);
+  font-size: clamp(10px, 1.1vw, 13px);
+  color: #555;
+  line-height: 1.5;
+}
+.tl-subitem--quote {
+  font-style: italic;
+  color: var(--gold-dark);
+  font-weight: 700;
+  font-size: clamp(10px, 1.1vw, 13px);
+}
+
+/* Disruptor slide — Shockoe vs Argentina */
+.disruptor-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,255,100,0.03) 3px, rgba(0,255,100,0.03) 4px);
+  pointer-events: none;
+  z-index: 0;
+}
+.disruptor-label {
+  font-family: var(--pixel);
+  font-size: clamp(7px, 1vw, 11px);
+  color: var(--red);
+  letter-spacing: 3px;
+  animation: blink 1s step-end infinite;
+  position: relative; z-index: 1;
+  margin-bottom: 8px;
+}
+.disruptor-title {
+  font-family: var(--pixel);
+  font-size: clamp(18px, 4vw, 52px);
+  color: #fff;
+  line-height: 1.2;
+  text-shadow: 4px 4px 0 var(--gold);
+  position: relative; z-index: 1;
+  margin-bottom: 24px;
+}
+.disruptor-doors {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+  position: relative; z-index: 1;
+  margin-bottom: 20px;
+}
+.disruptor-door {
+  background: rgba(255,255,255,0.05);
+  border: 2px solid #333;
+  padding: clamp(12px, 2vw, 20px) clamp(16px, 2.5vw, 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: clamp(140px, 18vw, 210px);
+  transition: border-color .2s;
+}
+.disruptor-door--bad  { border-color: #c0392b; }
+.disruptor-door--good { border-color: var(--green); box-shadow: 0 0 16px rgba(68,255,136,0.15); }
+.disruptor-door-flag  { font-size: clamp(22px, 3vw, 38px); }
+.disruptor-door-name  { font-family: var(--pixel); font-size: clamp(8px, 1.1vw, 13px); color: #fff; letter-spacing: 2px; }
+.disruptor-door-stat  { font-family: var(--body); font-size: clamp(11px, 1.3vw, 15px); }
+.stat-good { color: var(--green); }
+.stat-bad  { color: #888; }
+.disruptor-vs {
+  font-family: var(--pixel);
+  font-size: clamp(14px, 2.5vw, 30px);
+  color: var(--gold);
+  text-shadow: 2px 2px 0 var(--gold-dark);
+}
+.disruptor-callout {
+  font-family: var(--body);
+  font-size: clamp(13px, 1.6vw, 18px);
+  color: #ccc;
+  text-align: center;
+  line-height: 1.8;
+  position: relative; z-index: 1;
+}
+
+/* Item 7 — oferta grid */
+.oferta-item {
+  font-family: var(--body);
+  font-size: clamp(12px, 1.4vw, 16px);
+  padding: 10px 14px;
+  border-radius: 4px;
+  text-align: center;
+}
+.oferta-item--check {
+  background: rgba(68,255,136,0.08);
+  border: 1px solid rgba(68,255,136,0.3);
+  color: #2d7a4f;
+  font-weight: 600;
+}
+
 /* ── CIERRE ── */
 .cierre-slide .slide-body {
   background: #000510;
@@ -689,4 +804,37 @@ canvas.main-sprite {
 
   /* skill popup */
   #skill-popup { max-width: 180px; font-size: 6px; right: 8px; bottom: 140px; }
+}
+
+/* ── REMOTE CONTROL ── */
+.remote-pill {
+  display: none;
+  background: #0a0a1a;
+  border: 2px solid #333;
+  color: #666;
+  font-family: var(--pixel);
+  font-size: clamp(6px, 0.75vw, 9px);
+  letter-spacing: 1px;
+  padding: 5px 10px;
+  white-space: nowrap;
+  transition: border-color 0.3s, color 0.3s;
+  cursor: pointer;
+}
+.remote-pill.pill-visible { display: block; }
+.remote-pill.pill-ready {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.remote-pill.pill-connected {
+  border-color: var(--green);
+  color: var(--green);
+  animation: pulse-remote 2s ease-in-out infinite;
+}
+.remote-pill.pill-error {
+  border-color: #ff4444;
+  color: #ff4444;
+}
+@keyframes pulse-remote {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.6; }
 }
