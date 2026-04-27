@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
+  <title>Remote · Del Aula al Mundo Real</title>
+  <style>
+    :root {
+      --gold: #ffcc00;
+      --gold-dark: #b38f00;
+      --green: #44ff88;
+      --red: #ff4444;
+      --blue: #4488ff;
+      --pixel: 'Courier New', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body.remote-page {
+      background: #0a0a1a;
+      color: #fff;
+      font-family: 'Courier New', monospace;
+      height: 100dvh;
+      overflow: hidden;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    /* ── ESTADOS ── */
+    .screen { display: none; flex-direction: column; align-items: center; justify-content: center;
+               height: 100dvh; width: 100%; padding: 24px; gap: 20px; }
+    .state-connecting #screen-connecting,
+    .state-pin        #screen-pin,
+    .state-pad        #screen-pad,
+    .state-error      #screen-error,
+    .state-no-pin     #screen-no-pin { display: flex; }
+
+    /* ── CONNECTING ── */
+    .spinner {
+      width: 48px; height: 48px;
+      border: 4px solid #333;
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .conn-label { font-size: 12px; letter-spacing: 2px; color: #888; margin-top: 8px; }
+
+    /* ── PIN SCREEN ── */
+    .screen-title {
+      font-size: 11px; letter-spacing: 3px; color: var(--gold);
+      text-transform: uppercase; margin-bottom: 4px;
+    }
+    .field-group { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 280px; }
+    .field-label { font-size: 10px; letter-spacing: 2px; color: #666; }
+
+    .field-input {
+      width: 100%; height: 56px;
+      background: #111; border: 2px solid #333; border-radius: 6px;
+      color: #fff; font-family: 'Courier New', monospace;
+      font-size: 22px; font-weight: 700; letter-spacing: 4px;
+      text-align: center; text-transform: uppercase;
+      outline: none; transition: border-color 0.2s;
+      -webkit-appearance: none;
+    }
+    .field-input:focus { border-color: var(--gold); }
+    .field-input::placeholder { color: #333; letter-spacing: 2px; font-size: 14px; }
+
+    #btn-connect {
+      margin-top: 8px;
+      width: 100%; max-width: 280px; height: 56px;
+      background: var(--gold); color: #000;
+      border: none; border-radius: 6px;
+      font-family: inherit; font-size: 14px; font-weight: 700;
+      letter-spacing: 2px; cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    #btn-connect:disabled { opacity: 0.3; cursor: not-allowed; }
+    #btn-connect:not(:disabled):active { opacity: 0.8; }
+
+    /* ── PAD SCREEN ── */
+    #screen-pad {
+      flex-direction: row;
+      padding: 0;
+      gap: 0;
+    }
+    #pad-area {
+      display: flex; flex-direction: row;
+      width: 100%; height: 100%;
+    }
+    #pad-left, #pad-right {
+      flex: 1;
+      display: flex; align-items: center; justify-content: center;
+      font-size: clamp(56px, 18vw, 96px);
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+    #pad-left  { border-right: 1px solid #1a1a2e; }
+    #pad-left:active  { background: rgba(255,255,255,0.05); }
+    #pad-right:active { background: rgba(255,255,255,0.05); }
+
+    #pad-center {
+      width: 72px; flex-shrink: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 8px;
+    }
+    #slide-counter {
+      font-size: 13px; color: var(--gold);
+      letter-spacing: 1px; text-align: center;
+      line-height: 1.5;
+    }
+    .conn-dot {
+      width: 8px; height: 8px;
+      background: var(--green); border-radius: 50%;
+      animation: pulse-dot 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%,100% { opacity: 1; } 50% { opacity: 0.3; }
+    }
+
+    /* ── ERROR SCREEN ── */
+    .error-msg { font-size: 13px; color: #888; text-align: center; line-height: 1.8; max-width: 260px; }
+    #btn-retry {
+      margin-top: 16px;
+      padding: 14px 28px;
+      background: transparent; border: 2px solid var(--red); color: var(--red);
+      font-family: inherit; font-size: 12px; letter-spacing: 2px;
+      cursor: pointer; border-radius: 4px;
+    }
+    #btn-retry:active { background: rgba(255,68,68,0.1); }
+  </style>
+</head>
+<body class="remote-page state-pin">
+
+  <!-- CONNECTING -->
+  <div class="screen" id="screen-connecting">
+    <div class="spinner"></div>
+    <div class="conn-label">CONECTANDO...</div>
+  </div>
+
+  <!-- PIN ENTRY -->
+  <div class="screen" id="screen-pin">
+    <div class="screen-title">🎮 DEL AULA AL MUNDO REAL</div>
+
+    <div class="field-group">
+      <div class="field-label">ID DEL LAPTOP</div>
+      <input id="input-id" class="field-input" type="text"
+        maxlength="6" autocomplete="off" autocorrect="off"
+        autocapitalize="characters" spellcheck="false"
+        placeholder="ABC123">
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">PIN</div>
+      <input id="input-pin" class="field-input" type="password"
+        inputmode="numeric" maxlength="4"
+        autocomplete="off" placeholder="····">
+    </div>
+
+    <button id="btn-connect" disabled>CONECTAR</button>
+  </div>
+
+  <!-- PAD -->
+  <div class="screen" id="screen-pad">
+    <div id="pad-area">
+      <div id="pad-left">←</div>
+      <div id="pad-center">
+        <div id="slide-counter" data-total="?">— / —</div>
+        <div class="conn-dot"></div>
+      </div>
+      <div id="pad-right">→</div>
+    </div>
+  </div>
+
+  <!-- NO PIN -->
+  <div class="screen" id="screen-no-pin">
+    <div class="error-msg">
+      ⚠ Control remoto no configurado.<br><br>
+      El secret <code style="color:var(--gold)">REMOTE_PIN</code> no fue inyectado.<br>
+      Configuralo en GitHub Actions y volvé a deployar.
+    </div>
+  </div>
+
+  <!-- ERROR -->
+  <div class="screen" id="screen-error">
+    <div class="error-msg">
+      No se pudo conectar.<br>
+      Verificá que el laptop tenga la presentación abierta y que el ID sea correcto.
+    </div>
+    <button id="btn-retry">REINTENTAR</button>
+  </div>
+
+  <script src="js/remote-control.js"></script>
+</body>
+</html>
